@@ -1,0 +1,5 @@
+{
+  "SUPABASE_URL": "https://VOTRE-PROJET.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_...",
+  "LICENCE_CLE_PUBLIQUE": "clé publique base64 donnée par : dart run tool/licence_cles.dart paire"
+}

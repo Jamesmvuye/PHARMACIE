@@ -1,0 +1,8 @@
+# Copier en android/key.properties (NE JAMAIS le partager ni le versionner).
+# Créer la clé une seule fois (garder le fichier .jks et les mots de passe
+# en lieu sûr : sans eux, impossible de publier une mise à jour) :
+#   keytool -genkey -v -keystore C:\cles\pharmagest.jks -keyalg RSA -keysize 2048 -validity 10000 -alias pharmagest
+storeFile=C:/cles/pharmagest.jks
+storePassword=CHANGER
+keyAlias=pharmagest
+keyPassword=CHANGER
