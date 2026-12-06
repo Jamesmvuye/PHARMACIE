@@ -91,6 +91,12 @@ class AppDatabase extends _$AppDatabase {
                   return fichier;
                 },
               ),
+              // Navigateur : SQLite compilé en WebAssembly, données gardées
+              // dans le stockage du navigateur (OPFS ou IndexedDB).
+              web: DriftWebOptions(
+                sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+                driftWorker: Uri.parse('drift_worker.js'),
+              ),
             ),
       );
 

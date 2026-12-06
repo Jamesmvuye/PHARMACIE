@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:drift/native.dart';
+import 'package:pharmagest/features/settings/data/ouvrir_copie.dart'
+    if (dart.library.ffi) 'package:pharmagest/features/settings/data/ouvrir_copie_native.dart';
 import 'package:path/path.dart' as p;
 import 'package:pharmagest/core/database/app_database.dart';
 import 'package:pharmagest/features/auth/domain/permissions.dart';
@@ -103,7 +104,7 @@ class SauvegardeService {
     final reglages = await _db.select(_db.reglagesAppareil).get();
     final pharmacieActuelle = await _db.parametresDao.obtenir();
 
-    final copie = AppDatabase(NativeDatabase(attente));
+    final copie = AppDatabase(ouvrirCopieBase(attente.path));
     ApercuSauvegarde? apercu;
     Object? erreur;
     try {

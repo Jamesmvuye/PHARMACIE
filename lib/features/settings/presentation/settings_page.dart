@@ -7,6 +7,8 @@ import 'package:pharmagest/features/auth/domain/permissions.dart';
 import 'package:pharmagest/features/auth/presentation/auth_controller.dart';
 import 'package:pharmagest/features/sales/presentation/providers.dart';
 import 'package:pharmagest/features/sales/presentation/taux_dialog.dart';
+import 'package:pharmagest/features/settings/data/ouvrir_copie.dart'
+    if (dart.library.ffi) 'package:pharmagest/features/settings/data/ouvrir_copie_native.dart';
 import 'package:pharmagest/features/settings/presentation/providers.dart';
 import 'package:pharmagest/l10n/app_localizations.dart';
 
@@ -153,7 +155,8 @@ class SettingsPage extends ConsumerWidget {
             description: t.parametresJournalDescription,
             onTap: () => context.go(Chemins.journal),
           ),
-        if (auth.peut(Permission.gererLicence))
+        // Sauvegarde par fichier : Android et Windows (pas dans le navigateur).
+        if (sauvegardeFichierDisponible && auth.peut(Permission.gererLicence))
           entree(
             key: const ValueKey('parametres-sauvegarde'),
             icone: Icons.save_alt,
